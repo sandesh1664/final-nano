@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+/* Wide but short screens (e.g. 1366×768 laptops): tighter vertical rhythm in the hero. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
+
+@theme {
+  /* Brand palette — midnight navy, deep charcoal, warm ivory, champagne gold */
+  --color-navy-950: #0b1320;
+  --color-navy-900: #101b2b;
+  --color-navy-800: #172437;
+  --color-navy-700: #213148;
+  --color-navy-600: #2c3f5a;
+  --color-charcoal: #20252c;
+  --color-gold: #c6a66b;
+  --color-gold-light: #e4d2a8;
+  /* darker gold for text on ivory/white (WCAG AA ≥ 4.5:1) */
+  --color-gold-dark: #7d5f2c;
+  --color-ivory: #f7f5f0;
+  --color-sand: #efeae0;
+  --color-grey: #858585;
+  --color-ink: #20252c;
+  --color-whatsapp: #128c4a;
+  --color-uae-red: #ef3340;
+  --color-uae-green: #009639;
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 6s ease-in-out infinite;
+  --animate-scroll-cue: scroll-cue 2.2s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  @keyframes scroll-cue {
+    0% { transform: translateY(-100%); }
+    60%, 100% { transform: translateY(220%); }
+  }
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* sticky header height + breathing room for in-page anchors */
+    scroll-padding-top: 76px;
+  }
+  /* Very large displays (≥ 2200px, e.g. 2560px): scale the whole rem-based system up slightly
+     instead of leaving a small layout floating in empty space. */
+  @media (min-width: 2200px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-navy-900;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Sections receive programmatic focus after in-page navigation — no ring for those. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--color-gold-light);
+    color: var(--color-navy-900);
+  }
+}
+
+@utility container-page {
+    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12 min-[2200px]:max-w-[100rem];
+  }
+
+@utility container-narrow {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+/* Fluid editorial type scale (min @320px → max @1600px+) */
+@utility type-hero {
+    font-size: clamp(2.35rem, 1.45rem + 4.4vw, 6rem);
+    @media (min-width: 2200px) {
+      font-size: 6.5rem;
+    }
+    @media (min-width: 1024px) and (max-height: 820px) {
+      font-size: min(clamp(2.35rem, 1.45rem + 4.4vw, 6rem), 8.6vh);
+    }
+    line-height: 0.98;
+    letter-spacing: 0.005em;
+  }
+
+@utility type-section {
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 4.1rem);
+    @media (min-width: 2200px) {
+      font-size: 4.4rem;
+    }
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+  }
+
+@utility type-lead {
+    font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.3rem);
+    @media (min-width: 2200px) {
+      font-size: 1.3rem;
+    }
+    line-height: 1.65;
+  }
+
+@utility section-y {
+    @apply py-20 sm:py-24 lg:py-32 2xl:py-40;
+  }
+
+@utility eyebrow {
+    @apply text-xs font-semibold tracking-[0.22em] text-gold-dark uppercase;
+  }
+
+@utility eyebrow-light {
+    @apply text-xs font-semibold tracking-[0.22em] text-gold uppercase;
+  }
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 select-none;
+  }
+
+@utility btn-gold {
+    @apply btn bg-gold text-navy-950 hover:bg-gold-light;
+  }
+
+@utility btn-navy {
+    @apply btn bg-navy-900 text-ivory hover:bg-navy-700;
+  }
+
+@utility btn-whatsapp {
+    @apply btn bg-whatsapp text-white hover:bg-[#0e7a40];
+  }
+
+@utility btn-outline-light {
+    @apply btn border border-ivory/40 text-ivory hover:border-gold hover:text-gold-light;
+  }
+
+@utility btn-outline-dark {
+    @apply btn border border-navy-900/25 text-navy-900 hover:border-gold-dark hover:text-gold-dark;
+  }
+
+@utility card {
+    @apply rounded-2xl border border-navy-900/10 bg-white shadow-[0_1px_2px_rgba(16,27,43,0.04),0_8px_24px_-12px_rgba(16,27,43,0.12)];
+  }
+
+@utility hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent;
+  }
+
+@utility field-label {
+    @apply block text-sm font-semibold text-navy-900;
+  }
+
+@utility field-input {
+    @apply mt-1.5 block w-full min-w-0 rounded-lg border border-navy-900/20 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/45 focus:border-gold-dark focus:ring-2 focus:ring-gold/40 focus:outline-none aria-[invalid=true]:border-red-600;
+  }
+
+@utility field-error {
+    @apply mt-1.5 text-sm font-medium text-red-700;
+  }
+
+@utility gold-rule {
+    @apply h-px w-16 bg-gradient-to-r from-gold to-transparent;
+  }
+
+@layer components {
+  .prose-nsfg p {
+    @apply mt-4 leading-relaxed text-ink/85;
+  }
+  .prose-nsfg h2 {
+    @apply mt-10 text-3xl;
+  }
+  .prose-nsfg ul {
+    @apply mt-4 list-disc space-y-2 pl-5 text-ink/85 marker:text-gold-dark;
+  }
+  .prose-nsfg a {
+    @apply font-medium text-navy-700 underline decoration-gold underline-offset-4 hover:text-gold-dark;
+  }
+}
