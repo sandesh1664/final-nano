@@ -99,7 +99,7 @@ const events = (dl, name) => dl.filter((e) => Array.isArray(e) && e[0] === 'even
   check(google.filter((u) => u.includes('gtag/js')).length === 1, 'gtag.js loaded exactly once');
 
   // client-side navigation
-  await page.click('header a[href="/services"]');
+  await page.click('#services a[href="/services"]'); // Next.js <Link> → client-side navigation
   await page.waitForFunction(() => location.pathname === '/services');
   await new Promise((r) => setTimeout(r, 600));
   dl = await dataLayer(page);
@@ -132,7 +132,7 @@ const events = (dl, name) => dl.filter((e) => Array.isArray(e) && e[0] === 'even
   check(events(dl, 'location_view')[0]?.[2].location === 'Sharjah', 'location_view with location');
 
   // form events
-  await page.goto(BASE + '/contact', { waitUntil: 'networkidle0' });
+  await page.goto(BASE + '/#contact', { waitUntil: 'networkidle0' });
   const f = 'form[aria-labelledby]';
   await page.type(`${f} input[name=name]`, 'Privacy Probe');
   await page.type(`${f} input[name=phone]`, '0509998877');
@@ -159,7 +159,7 @@ const events = (dl, name) => dl.filter((e) => Array.isArray(e) && e[0] === 'even
   await page.click('xpath/.//button[contains(., "Reject optional cookies")]');
   await page.waitForNavigation({ waitUntil: 'networkidle0' });
   const before = google.length;
-  await page.goto(BASE + '/about', { waitUntil: 'networkidle0' });
+  await page.goto(BASE + '/faq', { waitUntil: 'networkidle0' });
   check(google.length === before, 'after withdrawing consent the page reloads and Google is no longer loaded');
   await page.close();
 }

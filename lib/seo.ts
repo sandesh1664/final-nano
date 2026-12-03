@@ -4,8 +4,6 @@ import { BUSINESS, SITE_URL, absoluteUrl, isIndexingAllowed } from './site-confi
 export type OgImageKey =
   | 'home'
   | 'services'
-  | 'about'
-  | 'contact'
   | 'areas'
   | 'dubai'
   | 'abu-dhabi'
@@ -17,8 +15,6 @@ export type OgImageKey =
 export const OG_IMAGES: Record<OgImageKey, { path: string; alt: string }> = {
   home: { path: '/og/home.jpg', alt: 'Nano Shield — Premium surface care and protection in Dubai, Abu Dhabi and Sharjah' },
   services: { path: '/og/services.jpg', alt: 'Nano Shield professional cleaning and nano coating services in the UAE' },
-  about: { path: '/og/about.jpg', alt: 'About Nano Shield Fabric Glow — surface care specialists in the UAE' },
-  contact: { path: '/og/contact.jpg', alt: 'Contact Nano Shield for a free cleaning quotation in the UAE' },
   areas: { path: '/og/areas.jpg', alt: 'Nano Shield service areas: Dubai, Abu Dhabi and Sharjah' },
   dubai: { path: '/og/dubai.jpg', alt: 'Nano Shield sofa, carpet and mattress cleaning in Dubai' },
   'abu-dhabi': { path: '/og/abu-dhabi.jpg', alt: 'Nano Shield sofa and carpet cleaning in Abu Dhabi' },

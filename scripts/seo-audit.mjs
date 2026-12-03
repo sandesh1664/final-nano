@@ -156,7 +156,7 @@ for (const img of ogImages) {
   if (buf.length > 300 * 1024) warn(`OG image ${img} is ${(buf.length / 1024).toFixed(0)} KB (WhatsApp prefers < 300 KB)`);
 }
 
-for (const t of ['Organization', 'LocalBusiness', 'WebSite', 'WebPage', 'BreadcrumbList', 'Service', 'FAQPage', 'Article', 'CollectionPage', 'AboutPage', 'ContactPage']) {
+for (const t of ['Organization', 'LocalBusiness', 'WebSite', 'WebPage', 'BreadcrumbList', 'Service', 'FAQPage', 'Article', 'CollectionPage']) {
   if (![...schemaTypes].includes(t)) fail(`schema type ${t} not found anywhere`);
 }
 
@@ -165,7 +165,7 @@ const nf = await get(BASE + '/this-page-does-not-exist');
 if (nf.status !== 404) fail(`unknown URL returned ${nf.status}, expected 404`);
 if (!/noindex/.test(meta(nf.text, 'robots') || '')) fail('404 page should be noindex');
 const rd = await fetch(BASE + '/about-us', { redirect: 'manual' });
-if (rd.status !== 308 || !rd.headers.get('location')?.endsWith('/about')) fail('/about-us redirect not working');
+if (rd.status !== 308 || !rd.headers.get('location')?.endsWith('/#about')) fail('/about-us redirect not working');
 const api = await fetch(BASE + '/api/leads');
 if (api.status !== 405) fail(`GET /api/leads returned ${api.status}`);
 

@@ -21,8 +21,6 @@ const STATIC_ROUTES: PublicRoute[] = [
   { path: '/', lastModified: '2026-12-03', changeFrequency: 'weekly', priority: 1 },
   { path: '/services', lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/areas', lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/about', lastModified: '2026-12-03', changeFrequency: 'yearly', priority: 0.6 },
-  { path: '/contact', lastModified: '2026-12-03', changeFrequency: 'yearly', priority: 0.8 },
   { path: '/faq', lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/guides', lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy-policy', lastModified: '2026-12-03', changeFrequency: 'yearly', priority: 0.2 },
@@ -38,11 +36,23 @@ export function getPublicRoutes(): PublicRoute[] {
   ];
 }
 
-export const MAIN_NAV = [
-  { href: '/services', label: 'Services' },
-  { href: '/areas', label: 'Areas' },
-  { href: '/about', label: 'About' },
-  { href: '/guides', label: 'Guides' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/contact', label: 'Contact' },
+/**
+ * One-page navigation: every primary section lives on the homepage.
+ * hrefs are absolute ("/#id") so they also work from the supporting detail pages.
+ */
+export const HOME_SECTIONS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'before-after', label: 'Before & After' },
+  { id: 'process', label: 'Our Process' },
+  { id: 'coverage', label: 'UAE Coverage' },
+  { id: 'contact', label: 'Contact' },
 ] as const;
+
+export type HomeSectionId = (typeof HOME_SECTIONS)[number]['id'];
+
+export const MAIN_NAV = HOME_SECTIONS.map((s) => ({ id: s.id, href: `/#${s.id}`, label: s.label }));
+
+/** The quotation form anchor (inside the contact section). */
+export const QUOTE_HREF = '/#quote';

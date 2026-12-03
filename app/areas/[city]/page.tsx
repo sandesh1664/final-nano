@@ -139,7 +139,7 @@ export default async function AreaPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="quote" aria-labelledby="quote-heading" className="scroll-mt-24 bg-sand">
+      <section id="quote" aria-labelledby="quote-heading" className="bg-sand">
         <div className="container-page grid gap-12 py-20 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <SectionHeading id="quote-heading" eyebrow="Free quotation" title={`Request a quote in ${area.city}`} lead="No account needed. Tell us what needs cleaning and we will reply with a clear quotation." />

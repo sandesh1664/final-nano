@@ -331,6 +331,93 @@ export const SERVICES: Service[] = [
     areas: ALL_AREAS,
     updatedAt: '2026-12-03',
   },
+  {
+    slug: 'curtain-cleaning',
+    name: 'Curtain & Fabric Cleaning',
+    phrase: 'curtain and fabric cleaning',
+    metaTitle: 'Curtain Cleaning Dubai, Abu Dhabi & Sharjah | Nano Shield',
+    metaDescription:
+      'On-site curtain, drape and soft-furnishing fabric cleaning in Dubai, Abu Dhabi and Sharjah, matched to each fabric. Request a free quotation on WhatsApp.',
+    summary:
+      'Care for curtains, drapes, sheers and other soft furnishings, using an approach chosen for the fabric, lining and how the curtains are hung.',
+    intro: [
+      'Curtains quietly filter the dust that comes in through windows and balcony doors. Over time that dust settles into the folds, the hems turn grey and sunlit sections can look dull compared with the rest of the fabric.',
+      'Because curtains vary so much — from fine sheers to heavy lined blackout drapes — we start by checking the fabric, the lining and the care label where available. We then recommend whether on-site cleaning is suitable and explain what you can expect.',
+    ],
+    suitableFor: [
+      'Sheer and voile curtains',
+      'Lined and blackout drapes',
+      'Linen, cotton and polyester curtains',
+      'Roman blinds and fabric pelmets',
+      'Cushion covers and fabric throws',
+      'Upholstered wall panels and soft furnishings',
+    ],
+    process: [
+      { title: 'Fabric and lining check', text: 'We check the fabric, lining, care label and any sun-weakened areas before choosing a method.' },
+      { title: 'Dust removal', text: 'Loose dust is removed from the folds, pleats and hems.' },
+      { title: 'Spot pre-treatment', text: 'Marks and grey hem lines are pre-treated with products suited to the fabric.' },
+      { title: 'Cleaning', text: 'The fabric is cleaned with a method appropriate to the material, with moisture carefully controlled.' },
+      { title: 'Finishing advice', text: 'We advise on drying, re-hanging and ongoing care.' },
+    ],
+    goodToKnow: [
+      'Sun-damaged or very old fabrics can be fragile. We will tell you if a fabric is not suitable for on-site cleaning.',
+      'Some fabrics are labelled dry-clean only. We respect care labels and will recommend the safest option.',
+      'Fabric protection can be applied to suitable soft furnishings after cleaning.',
+    ],
+    faqs: [
+      { question: 'Can you clean curtains without taking them down?', answer: 'Many curtains can be cleaned while hanging, depending on the fabric, lining and fixings. We confirm the right approach after checking them.' },
+      { question: 'Do you clean sheer curtains?', answer: 'Yes. Sheers and voiles are delicate, so we check the fabric first and use a gentle approach suited to the material.' },
+      { question: 'Will cleaning remove sun fading?', answer: 'No. Cleaning removes dust and soiling, but fading caused by sunlight is a permanent change in the fabric and cannot be reversed by cleaning.' },
+    ],
+    image: { src: '/images/curtains.jpg', alt: 'Floor-length ivory sheer curtains and champagne drapes in a bright villa living room' },
+    relatedGuides: ['cleaning-vs-fabric-protection', 'how-to-maintain-fabric-sofas'],
+    relatedServices: ['sofa-cleaning', 'fabric-protection', 'dining-chair-cleaning'],
+    areas: ALL_AREAS,
+    updatedAt: '2026-12-04',
+  },
+  {
+    slug: 'dining-chair-cleaning',
+    name: 'Dining Chair Cleaning',
+    phrase: 'dining chair cleaning',
+    metaTitle: 'Dining Chair Upholstery Cleaning UAE | Nano Shield',
+    metaDescription:
+      'Upholstered dining chair cleaning for food, drink and everyday marks in Dubai, Abu Dhabi and Sharjah, with optional fabric protection. Free quotation.',
+    summary:
+      'Focused cleaning for upholstered dining chairs, where food, drinks and daily use leave marks on seats, backs and edges.',
+    intro: [
+      'Dining chairs take more spills than almost any other furniture in the home. Food, sauces, coffee and hands all leave their mark on seat pads, the top of the backrest and the front edge of the seat.',
+      'We clean each chair according to its fabric and construction, paying particular attention to the areas that get touched most. For busy households, optional fabric protection afterwards helps make future spills easier to deal with.',
+    ],
+    suitableFor: [
+      'Upholstered dining chairs and benches',
+      'Fabric seat pads and drop-in seats',
+      'Velvet, linen and textured weave chairs',
+      'Restaurant and café seating',
+      'Bar stools with fabric seats',
+    ],
+    process: [
+      { title: 'Chair inspection', text: 'We check the fabric, the frame finish and the marks on each chair.' },
+      { title: 'Dry soil removal', text: 'Crumbs and dust are removed from seams, piping and buttons.' },
+      { title: 'Targeted pre-treatment', text: 'Food and drink marks are pre-treated with products suited to the fabric.' },
+      { title: 'Cleaning', text: 'Each chair is cleaned with care taken around wooden or metal frames.' },
+      { title: 'Optional protection', text: 'Fabric protection can be applied to suitable fabrics once they are clean.' },
+    ],
+    goodToKnow: [
+      'Oil-based food stains and old set-in marks may lighten rather than disappear completely. We will tell you what to expect.',
+      'Let us know how many chairs you have and the fabric type so we can prepare an accurate quotation.',
+      'Fabric protection is especially useful for dining chairs in homes with children.',
+    ],
+    faqs: [
+      { question: 'How do I get a quote for dining chairs?', answer: 'Send us the number of chairs, the fabric type if you know it, and a photo on WhatsApp or through the quotation form.' },
+      { question: 'Can you clean light-coloured dining chairs?', answer: 'Yes. Light fabrics show marks quickly, so cleaning followed by optional fabric protection is a popular combination.' },
+      { question: 'Do you clean restaurant seating?', answer: 'Yes, we can clean commercial dining seating. Share the number of seats and your preferred timing so we can plan the visit.' },
+    ],
+    image: { src: '/images/dining-chairs.jpg', alt: 'Six light taupe upholstered dining chairs around a walnut table in an elegant villa dining room' },
+    relatedGuides: ['how-to-maintain-fabric-sofas', 'cleaning-vs-fabric-protection'],
+    relatedServices: ['sofa-cleaning', 'fabric-protection', 'curtain-cleaning'],
+    areas: ALL_AREAS,
+    updatedAt: '2026-12-04',
+  },
 ];
 
 export function getService(slug: string): Service | undefined {

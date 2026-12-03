@@ -61,6 +61,7 @@ export function LeadForm({
   const [result, setResult] = useState<{ reference: string; whatsappUrl: string; acknowledgementSent?: boolean } | null>(null);
   const [fallbackWa, setFallbackWa] = useState<string>(whatsappUrl());
   const [city, setCity] = useState(defaultCity);
+  const [service, setService] = useState(defaultService);
   const [startedAt, setStartedAt] = useState('');
   const started = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -70,6 +71,16 @@ export function LeadForm({
   const id = (n: string) => `${uid}-${n}`;
 
   useEffect(() => setStartedAt(String(Date.now())), []);
+  // Service / city CTAs elsewhere on the page (QuoteLink) preselect the matching fields.
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const detail = (e as CustomEvent<{ service?: string; city?: string }>).detail || {};
+      if (detail.service && (serviceOptions.some((o) => o.value === detail.service) || ['multiple', 'not-sure'].includes(detail.service))) setService(detail.service);
+      if (detail.city && cityOptions.some((o) => o.value === detail.city)) setCity(detail.city);
+    };
+    window.addEventListener('nsfg:prefill', onPrefill);
+    return () => window.removeEventListener('nsfg:prefill', onPrefill);
+  }, [serviceOptions, cityOptions]);
   useEffect(() => {
     if (status === 'success') successRef.current?.focus();
     if (status === 'error') summaryRef.current?.focus();
@@ -111,6 +122,8 @@ export function LeadForm({
         trackEvent('contact_form_success', params);
         trackEvent('quote_request', params);
         form.reset();
+        setService(defaultService);
+        setCity(defaultCity);
         return;
       }
       setErrors(data.fieldErrors || {});
@@ -211,7 +224,7 @@ export function LeadForm({
         )}
         <div>
           <label htmlFor={id('service')} className="field-label">Service required *</label>
-          <select id={id('service')} name="service" required defaultValue={defaultService} className="field-input" {...aria('service')}>
+          <select id={id('service')} name="service" required value={service} onChange={(e) => setService(e.target.value)} className="field-input" {...aria('service')}>
             <option value="">Select a service</option>
             {serviceOptions.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
             <option value="multiple">Multiple services</option>
@@ -271,7 +284,7 @@ export function LeadForm({
 
       <div className="mt-6">
         <label className="flex items-start gap-3 text-sm text-ink/80">
-          <input type="checkbox" name="consent" required className="mt-0.5 h-5 w-5 shrink-0 accent-[#0b1a33]" {...aria('consent')} />
+          <input type="checkbox" name="consent" required className="h-6 w-6 shrink-0 accent-[#101b2b]" {...aria('consent')} />
           <span>
             I agree that Nano Shield may contact me by phone, WhatsApp or email about this enquiry, as described in the{' '}
             <a href="/privacy-policy" className="font-medium text-navy-700 underline underline-offset-2">privacy policy</a>. *
@@ -280,8 +293,8 @@ export function LeadForm({
         {err('consent')}
       </div>
 
-      <button type="submit" disabled={status === 'submitting'} className="btn-gold mt-6 min-h-12 w-full text-base disabled:cursor-wait disabled:opacity-70">
-        {status === 'submitting' ? 'Sending your enquiry…' : 'Send quotation request'}
+      <button type="submit" disabled={status === 'submitting'} className="btn-gold mt-6 min-h-13 w-full text-sm tracking-[0.12em] uppercase disabled:cursor-wait disabled:opacity-70">
+        {status === 'submitting' ? 'Sending your enquiry…' : 'Request my free quote'}
       </button>
       <p className="mt-3 text-center text-xs text-ink/60" aria-live="polite">
         {status === 'submitting' ? 'Please wait while we send your enquiry.' : 'Prefer to chat? Use the WhatsApp button — we reply there too.'}

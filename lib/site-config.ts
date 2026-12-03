@@ -84,14 +84,24 @@ export const BUSINESS = {
   shortName: 'Nano Shield',
   legalName: null as string | null,
   tagline: 'Premium Surface Care & Protection',
+  /** Supporting identity line used alongside the logo. */
+  supportingIdentity: 'Fabric Glow | Surface Care & Protection',
   description:
     'Nano Shield Fabric Glow provides professional sofa, mattress, carpet, tile and floor cleaning together with fabric and surface protection for homes and businesses in Dubai, Abu Dhabi and Sharjah.',
   url: SITE_URL,
   email: 'info@nanoshieldfabricglow.com',
   phoneE164: '+971525125623',
   phoneDisplay: '+971 52 512 5623',
-  /** Digits only, as required by wa.me links. */
+  /** Digits only, as required by wa.me links. Primary number for quotations. */
   whatsappNumber: '971525125623',
+  /** Additional direct contact number (calls). Supplied and verified by the owner. */
+  secondaryPhoneE164: '+971521202908',
+  secondaryPhoneDisplay: '+971 52 120 2908',
+  /**
+   * Additional contact email, displayed on the website as the owner requested.
+   * Receives lead notifications only when LEAD_SECONDARY_NOTIFICATION_EMAIL is configured.
+   */
+  secondaryEmail: 'sandeshjoshi2020@gmail.com',
   country: 'United Arab Emirates',
   countryCode: 'AE',
   language: 'en-AE',
@@ -117,5 +127,7 @@ export const BUSINESS = {
 
 export const CONTACT_LINKS = {
   tel: `tel:${BUSINESS.phoneE164}`,
+  telSecondary: `tel:${BUSINESS.secondaryPhoneE164}`,
   mailto: `mailto:${BUSINESS.email}`,
+  mailtoSecondary: `mailto:${BUSINESS.secondaryEmail}`,
 } as const;

@@ -16,6 +16,7 @@ const contactBlock = () =>
     `- Website: ${BUSINESS.url}`,
     `- Phone: ${BUSINESS.phoneDisplay} (${BUSINESS.phoneE164})`,
     `- WhatsApp: https://wa.me/${BUSINESS.whatsappNumber}`,
+    `- Additional phone: ${BUSINESS.secondaryPhoneDisplay} (${BUSINESS.secondaryPhoneE164})`,
     `- Email: ${BUSINESS.email}`,
     `- Service areas: ${BUSINESS.serviceAreas.map((a) => a.name).join(', ')} (United Arab Emirates) — mobile service at the customer's property`,
     ...(BUSINESS.address
@@ -34,11 +35,9 @@ ${BUSINESS.name} (also "${BUSINESS.shortName}") combines deep cleaning ("Fabric 
 ${contactBlock()}
 
 ## Main pages
-- [Home](${absoluteUrl('/')}): Overview of services, process, service areas and quotation form
+- [Home](${absoluteUrl('/')}): One-page overview — about, eight services, illustrative before/after comparisons, process, UAE coverage and the quotation form (${absoluteUrl('/#quote')})
 - [Services](${absoluteUrl('/services')}): All cleaning and protection services
 - [Service areas](${absoluteUrl('/areas')}): Dubai, Abu Dhabi and Sharjah
-- [About](${absoluteUrl('/about')}): Company approach and standards
-- [Contact](${absoluteUrl('/contact')}): Quotation form, WhatsApp, phone and email
 - [FAQ](${absoluteUrl('/faq')}): Frequently asked questions
 
 ## Services
@@ -128,7 +127,7 @@ ${g.sections.map((s) => `#### ${s.heading}\n${s.paragraphs.join('\n\n')}${s.list
 ${contactBlock()}
 
 ## How to request a quotation
-1. Send a WhatsApp message to ${BUSINESS.phoneDisplay}, call, email ${BUSINESS.email}, or use the form at ${absoluteUrl('/contact')}.
+1. Send a WhatsApp message to ${BUSINESS.phoneDisplay}, call, email ${BUSINESS.email}, or use the form at ${absoluteUrl('/#quote')}.
 2. Share what needs cleaning, the approximate size or quantity, the material if known, and your city. Photos are optional.
 3. Nano Shield replies with a free, no-obligation quotation and arranges an appointment.
 

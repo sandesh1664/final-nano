@@ -34,6 +34,7 @@ async function check(name, fn) {
   }
 }
 
+let lastReference = '';
 await check('valid enquiry with photo → 201 + reference + WhatsApp follow-up', async () => {
   const jpg = await readFile('public/images/kitchen-tiles.jpg');
   const r = await post(form({}, { photo: { data: jpg, type: 'image/jpeg', name: 'tiles.jpg' } }));
@@ -44,7 +45,32 @@ await check('valid enquiry with photo → 201 + reference + WhatsApp follow-up',
   assert.ok(decodeURIComponent(r.json.whatsappUrl).includes(r.json.reference));
   assert.equal(r.headers.get('cache-control'), 'no-store');
   console.log('   reference:', r.json.reference, '| acknowledgementSent:', r.json.acknowledgementSent);
+  lastReference = r.json.reference;
 });
+
+// Optional: verify the notification e-mail reached every expected recipient when the server
+// sends through the local SMTP catcher (scripts/dev-smtp-catcher.mjs writes .data/mail/*.eml).
+//   EXPECT_RECIPIENTS=info@nanoshieldfabricglow.com,sandeshjoshi2020@gmail.com npm run test:integration
+if (process.env.EXPECT_RECIPIENTS) {
+  await check(`notification delivered to ${process.env.EXPECT_RECIPIENTS}`, async () => {
+    const { readdir } = await import('node:fs/promises');
+    const { simpleParser } = await import('mailparser');
+    await new Promise((r) => setTimeout(r, 800));
+    const files = (await readdir('.data/mail')).filter((f) => f.endsWith('.eml')).sort().reverse().slice(0, 20);
+    let found = null;
+    for (const f of files) {
+      const mail = await simpleParser(await readFile(`.data/mail/${f}`));
+      if (mail.headers.get('x-enquiry-reference') === lastReference) {
+        found = mail;
+        break;
+      }
+    }
+    assert.ok(found, `no notification e-mail with reference ${lastReference}`);
+    const to = (found.to?.value || []).map((v) => v.address.toLowerCase());
+    for (const want of process.env.EXPECT_RECIPIENTS.split(',')) assert.ok(to.includes(want.trim().toLowerCase()), `${want} not in To: ${to.join(', ')}`);
+    assert.equal(found.attachments.length, 1, 'photo attachment');
+  });
+}
 
 await check('validation errors → 422 with field errors', async () => {
   const r = await post(form({ name: '', phone: 'abc', service: 'x', consent: '' }));

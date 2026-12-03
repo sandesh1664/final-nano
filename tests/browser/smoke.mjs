@@ -39,7 +39,7 @@ problems.length ? bad(`console/network errors:\n   ${problems.join('\n   ')}`) :
 overflow.length ? bad(`horizontal overflow on mobile: ${overflow.join(', ')}`) : ok('no horizontal overflow at 390px on any page');
 
 // 2. Mobile screenshots
-for (const p of ['/', '/services/sofa-cleaning', '/areas/dubai', '/contact']) {
+for (const p of ['/', '/services/sofa-cleaning', '/services/curtain-cleaning', '/areas/dubai']) {
   await page.goto(BASE + p, { waitUntil: 'networkidle0' });
   await page.screenshot({ path: `.data/screenshots/mobile${p.replace(/\//g, '_') || '_home'}.png` });
 }
@@ -51,14 +51,16 @@ await page.click('button[aria-controls="mobile-menu"]');
 const opened = await page.$eval('button[aria-controls="mobile-menu"]', (b) => b.getAttribute('aria-expanded'));
 const focusInMenu = await page.evaluate(() => !!document.activeElement?.closest('#mobile-menu'));
 await page.keyboard.press('Escape');
+await new Promise((r) => setTimeout(r, 150)); // focus is restored on the next animation frame
 const closed = await page.evaluate(() => !document.getElementById('mobile-menu') && document.activeElement?.getAttribute('aria-controls') === 'mobile-menu');
 opened === 'true' && focusInMenu && closed ? ok('mobile menu: aria-expanded, focus management and Escape work') : bad(`mobile menu (opened=${opened}, focusIn=${focusInMenu}, closed=${closed})`);
 
 // 4. Contact links
 const links = await page.$$eval('a', (as) => as.map((a) => a.getAttribute('href')));
 const wa = links.filter((h) => h?.startsWith('https://wa.me/971525125623?text='));
-wa.length >= 4 && links.includes('tel:+971525125623') && (await (await fetch(BASE + '/contact')).text()).includes('mailto:info@nanoshieldfabricglow.com')
-  ? ok(`${wa.length} WhatsApp links, tel: and mailto: links present on homepage/contact`)
+wa.length >= 4 &&
+['tel:+971525125623', 'tel:+971521202908', 'mailto:info@nanoshieldfabricglow.com', 'mailto:sandeshjoshi2020@gmail.com'].every((h) => links.includes(h))
+  ? ok(`${wa.length} WhatsApp links, both tel: numbers and both mailto: addresses present on the homepage`)
   : bad('contact links missing');
 const waText = decodeURIComponent(wa[0].split('text=')[1]);
 waText.startsWith('Hello Nano Shield') ? ok(`WhatsApp prefill decodes correctly: "${waText.slice(0, 70)}…"`) : bad('WhatsApp prefill');
@@ -66,7 +68,7 @@ waText.startsWith('Hello Nano Shield') ? ok(`WhatsApp prefill decodes correctly:
 // 5. Desktop form: client validation, then successful submission through the UI
 const d = await browser.newPage();
 await d.setViewport({ width: 1366, height: 900 });
-await d.goto(BASE + '/contact', { waitUntil: 'networkidle0' });
+await d.goto(BASE + '/#contact', { waitUntil: 'networkidle0' });
 const form = 'form[aria-labelledby]';
 await d.click(`${form} button[type=submit]`);
 await d.waitForSelector(`${form} [role=alert]`);
@@ -92,6 +94,12 @@ const ref = success.match(/NSF-\d{6}-[A-Z2-9]{6}/)?.[0];
 const followUp = await d.$eval('[role=status] a[href^="https://wa.me"]', (a) => a.href);
 ref && decodeURIComponent(followUp).includes(ref) ? ok(`form submitted via UI → success message, reference ${ref}, WhatsApp follow-up includes reference`) : bad('form success');
 await d.screenshot({ path: '.data/screenshots/desktop_contact_success.png' });
+
+// 5b. Legacy URLs redirect into the one-page sections
+for (const [from, to] of [['/contact', '/#contact'], ['/about', '/#about'], ['/get-a-quote', '/#quote']]) {
+  const r = await fetch(BASE + from, { redirect: 'manual' });
+  r.status === 308 && r.headers.get('location')?.endsWith(to) ? ok(`${from} → 308 ${to}`) : bad(`${from} redirect (${r.status} ${r.headers.get('location')})`);
+}
 
 // 6. Desktop homepage screenshot
 await d.goto(BASE + '/', { waitUntil: 'networkidle0' });

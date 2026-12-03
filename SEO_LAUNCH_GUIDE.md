@@ -60,7 +60,7 @@ Keep the verification in place permanently, because removing it un-verifies the 
 
 **After verification:**
 1. Sitemaps → submit `https://nanoshieldfabricglow.com/sitemap.xml` (see §5).
-2. Use URL Inspection on `/`, `/services`, `/areas/dubai` and `/contact` → Request indexing.
+2. Use URL Inspection on `/`, `/services`, `/areas/dubai` and `/services/sofa-cleaning` → Request indexing. (`/about` and `/contact` are now permanent redirects to `/#about` and `/#contact` on the one-page homepage.)
 3. Settings → Users: add the business owner's Google account as **Owner**.
 4. Check Page indexing, Core Web Vitals and Enhancements (Breadcrumbs, FAQ) weekly for the first month.
 
@@ -177,7 +177,12 @@ npm run seo:audit -- http://localhost:3000             # every sitemap URL: titl
 npm run test:integration -- http://localhost:3000      # lead API: validation, spam, rate limit, storage, emails
 CHROME_PATH=/path/to/chrome npm run test:browser -- http://localhost:3000   # real browser: mobile overflow, menu a11y,
                                                        # form UX, focus, skip link, console errors, screenshots
+CHROME_PATH=/path/to/chrome npm run test:responsive -- http://localhost:3000  # homepage at all 16 required viewports
+                                                       # (320 → 2560 px): overflow, clipping, overlap, slider ratio,
+                                                       # floating-button collisions, target size, slider keyboard /
+                                                       # mouse / touch, nav anchor offsets, service → form prefill
 ```
+The latest responsive results are summarised in **[RESPONSIVE_TEST_REPORT.md](./RESPONSIVE_TEST_REPORT.md)**.
 
 **Consent and analytics test.** This needs a throwaway build with a fake GA ID. Never deploy it. Google requests are intercepted, so nothing leaves the machine.
 
@@ -204,7 +209,7 @@ It checks:
 | https://search.google.com/test/rich-results | Breadcrumbs, FAQ, Organization/LocalBusiness detected without errors |
 | https://validator.schema.org | All JSON-LD valid |
 | https://pagespeed.web.dev | Mobile & desktop. Targets: LCP < 2.5 s, INP < 200 ms, CLS < 0.1 (these are targets, not guarantees; field data appears in GSC once there's traffic) |
-| https://developers.facebook.com/tools/debug/ | OG image/title for `/`, `/services`, `/about`, `/contact` |
+| https://developers.facebook.com/tools/debug/ | OG image/title for `/`, `/services`, `/areas/dubai`, `/faq` |
 | https://cards-dev.twitter.com/validator (or post preview on X) / LinkedIn Post Inspector | `summary_large_image` card |
 | https://wave.webaim.org / Lighthouse Accessibility | WCAG 2.2 AA-oriented checks |
 | https://securityheaders.com, https://www.ssllabs.com/ssltest/ | headers & TLS |
@@ -219,7 +224,7 @@ It checks:
 2. Server-side validation and sanitisation (zod). UAE mobile numbers are normalised to `+9715…`.
 3. Optional photos: up to 3, 5 MB each, JPEG/PNG/WebP/HEIC verified by magic bytes, renamed server-side.
 4. A unique reference is created, e.g. `NSF-261204-K7Q2ZP`.
-5. The lead is **stored** in PostgreSQL if configured, then a **notification email** goes to `info@nanoshieldfabricglow.com`:
+5. The lead is **stored** in PostgreSQL if configured, then a **notification email** goes to `info@nanoshieldfabricglow.com` (`LEAD_NOTIFICATION_EMAIL`) and — only if `LEAD_SECONDARY_NOTIFICATION_EMAIL` is set, e.g. `sandeshjoshi2020@gmail.com` — to that second address as well:
    - Subject: "New Website Enquiry — Nano Shield".
    - Contains all fields, the reference, a UAE timestamp and photo attachments.
    - Reply-To is set to the customer's email.
@@ -230,6 +235,12 @@ It checks:
 - The form reports success only if at least one channel (database, file or email) actually accepted the lead.
 - If nothing is configured or every channel fails, the API returns `503` and the visitor sees a clear message with WhatsApp and phone buttons.
 - Errors are logged without personal data.
+
+**Provider — choose one:**
+- **Resend (HTTP API):** set `RESEND_API_KEY` and an `EMAIL_FROM` on a domain verified in Resend (add the DNS records Resend shows). When `RESEND_API_KEY` is set it takes priority over SMTP. No extra package is used — the site calls `https://api.resend.com/emails` directly from the server.
+- **SMTP:** see below.
+
+Check which provider is active: it is the first of Resend → SMTP whose variables are set. Both need `EMAIL_FROM`.
 
 **SMTP setup:**
 - Use a transactional provider (Amazon SES, Postmark, Brevo, Mailgun, SendGrid, Zoho/Google Workspace SMTP). Set the `SMTP_*` and `EMAIL_FROM` env vars.
@@ -272,13 +283,15 @@ See **`.env.example`** for every variable with comments. Summary:
 | `NEXT_PUBLIC_GTM_ID` | optional | `GTM-…`, build-time; replaces direct GA4 |
 | `DATABASE_URL`, `DATABASE_SSL` | recommended | lead storage |
 | `LEAD_FILE_STORAGE_PATH` | optional | self-hosted only |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_REQUIRE_TLS`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | **yes** | notifications |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_REQUIRE_TLS`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | **yes** (or Resend) | notifications |
+| `RESEND_API_KEY` | alternative to SMTP | Resend HTTP API; takes priority over SMTP when set |
 | `LEAD_NOTIFICATION_EMAIL` | no | default info@nanoshieldfabricglow.com |
+| `LEAD_SECONDARY_NOTIFICATION_EMAIL` | optional | second recipient for every enquiry (e.g. sandeshjoshi2020@gmail.com) |
 | `SEND_CUSTOMER_ACKNOWLEDGEMENT` | no | default on when email works |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | optional | Cloudflare Turnstile |
 | `ALLOW_FRAMING`, `NEXT_DIST_DIR` | **never in production** | sandbox preview / test builds |
 
-- Secrets (`SMTP_PASSWORD`, `DATABASE_URL`, `TURNSTILE_SECRET_KEY`) are only read on the server and never sent to the browser. The SEO audit scans the HTML for leaks.
+- Secrets (`SMTP_PASSWORD`, `RESEND_API_KEY`, `DATABASE_URL`, `TURNSTILE_SECRET_KEY`) are only read on the server and never sent to the browser. The SEO audit scans the HTML for leaks.
 - `NEXT_PUBLIC_*` values are public by design and baked in at build time.
 
 ## 14. Deployment
@@ -307,6 +320,7 @@ curl -s $BASE/robots.txt                          # Allow /, Disallow /api/, Sit
 curl -s $BASE/sitemap.xml | grep -c "<loc>"       # 24
 curl -sI $BASE/this-does-not-exist | head -1      # 404
 curl -sI $BASE/home | grep -i location            # 308 → /
+curl -sI $BASE/contact | grep -i location         # 308 → /#contact
 npm run seo:audit -- $BASE                        # must pass
 ```
 Then submit one real test enquiry, check that the email arrives and the DB row exists, and mark it closed with `npm run leads -- status <ref> closed --note "launch test"`.
@@ -317,7 +331,7 @@ Then submit one real test enquiry, check that the email arrives and the DB row e
 
 ## 15. Monitoring & maintenance
 
-- **Uptime:** UptimeRobot, Better Stack or similar, checking `https://nanoshieldfabricglow.com/` and `/contact` every 5 minutes with alerts to the owner's phone.
+- **Uptime:** UptimeRobot, Better Stack or similar, checking `https://nanoshieldfabricglow.com/` and `/services` every 5 minutes with alerts to the owner's phone.
 - **Lead pipeline:** once a week, compare `npm run leads -- stats` with GA4 `contact_form_success`. A sudden drop to zero usually means SMTP or DB credentials expired. Check the host's logs for `[leads]` errors, which never contain customer data.
 - **Search Console:** weekly for the first month, then monthly. Watch Page indexing, Core Web Vitals, Enhancements and Manual actions, and turn on email alerts.
 - **GA4:** check that `page_view` counts look plausible (not doubled) and that key events are recorded. Use Realtime after any tracking change.

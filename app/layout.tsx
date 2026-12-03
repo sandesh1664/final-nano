@@ -7,6 +7,7 @@ import { consentDefaultsScript } from '@/lib/analytics/consent-core';
 import { TRACKING } from '@/lib/analytics/config';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Header } from '@/components/layout/Header';
+import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp';
 import { AnalyticsProvider } from '@/components/analytics/AnalyticsProvider';
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b1a33',
+  themeColor: '#101b2b',
   width: 'device-width',
   initialScale: 1,
   colorScheme: 'light',
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <JsonLd data={graph(organizationSchema(), localBusinessSchema(), websiteSchema())} />
+        <AnnouncementBar />
         <Header />
         <main id="main" className="flex-1">
           {children}

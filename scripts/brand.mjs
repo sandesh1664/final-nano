@@ -1,37 +1,64 @@
-// Shared brand geometry for generated assets (logo, favicons, OG images).
-export const NAVY = '#0b1a33';
-export const NAVY_DEEP = '#070f20';
-export const GOLD = '#c9a96e';
-export const GOLD_LIGHT = '#e3cfa3';
-export const IVORY = '#faf7f1';
+// Nano Shield brand system — single source of truth for generated assets
+// (logos, favicons, social icon, OG images). The React <LogoMark> mirrors MARK_PATHS.
 
-/** Shield monogram SVG (viewBox 0 0 48 56). Text-free so it renders identically everywhere. */
-export function logoMarkSvg({ width = 48, height = 56 } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" width="${width}" height="${height}">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0dfb8"/><stop offset="0.5" stop-color="#c9a96e"/><stop offset="1" stop-color="#9c7b40"/>
-    </linearGradient>
-  </defs>
-  <path d="M24 2 44 9v18c0 13.6-8.7 22.6-20 27C12.7 49.6 4 40.6 4 27V9L24 2Z" fill="${NAVY}" stroke="url(#g)" stroke-width="2.5"/>
-  <path d="M15.5 38V17.5h4l9 13.6V17.5h4V38h-4l-9-13.6V38h-4Z" fill="url(#g)"/>
-  <path d="M36 12.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="#f0dfb8"/>
-</svg>`;
+export const NAVY = '#101B2B'; // midnight navy
+export const NAVY_DEEP = '#0B1320';
+export const CHARCOAL = '#20252C';
+export const IVORY = '#F7F5F0';
+export const GOLD = '#C6A66B'; // champagne gold
+export const GOLD_LIGHT = '#E4D2A8';
+export const GOLD_DARK = '#8E6F37';
+export const GREY = '#858585';
+
+/**
+ * Mark geometry (viewBox 0 0 64 72):
+ *  - geometric shield with straight shoulders and a drawn point,
+ *  - a fine inner contour = the invisible protective layer,
+ *  - an "N" whose diagonal is woven from three parallel threads (fabric fibres).
+ */
+export const MARK = {
+  viewBox: '0 0 64 72',
+  shield: 'M32 2.5 60 10.6V36c0 16.2-11.4 27.4-28 33.5C15.4 63.4 4 52.2 4 36V10.6L32 2.5Z',
+  inner: 'M32 8.2 54.6 14.8V36c0 13.3-9 22.6-22.6 28.1C18.4 58.6 9.4 49.3 9.4 36V14.8L32 8.2Z',
+  stems: [
+    { x: 19.6, y: 21.5, w: 4.8, h: 27 },
+    { x: 39.6, y: 21.5, w: 4.8, h: 27 },
+  ],
+  threads: [0, 1, 2].map((k) => ({ x1: 21.6 + k * 3.25, y1: 21.5, x2: 36.6 + k * 3.25, y2: 48.5 })),
+};
+
+const goldGradient = (id) =>
+  `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBDDB8"/><stop offset="0.55" stop-color="${GOLD}"/><stop offset="1" stop-color="#9A7A44"/></linearGradient>`;
+
+/**
+ * Inner SVG markup for the mark.
+ * tone: 'color' (navy shield, gold line-work) | 'gold' (transparent, gold line-work)
+ *       | 'white' | 'navy' (single-colour versions)
+ */
+export function markBody(tone = 'color', id = 'nsg') {
+  const ink = tone === 'white' ? '#FFFFFF' : tone === 'navy' ? NAVY : `url(#${id})`;
+  const fill = tone === 'color' ? NAVY : 'none';
+  const stems = MARK.stems.map((s) => `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" fill="${ink}"/>`).join('');
+  const threads = MARK.threads
+    .map((t) => `<line x1="${t.x1}" y1="${t.y1}" x2="${t.x2}" y2="${t.y2}" stroke="${ink}" stroke-width="1.75"/>`)
+    .join('');
+  return `${tone === 'color' || tone === 'gold' ? `<defs>${goldGradient(id)}<clipPath id="${id}c"><rect x="19.6" y="21.5" width="24.8" height="27"/></clipPath></defs>` : `<defs><clipPath id="${id}c"><rect x="19.6" y="21.5" width="24.8" height="27"/></clipPath></defs>`}
+  <path d="${MARK.shield}" fill="${fill}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="miter"/>
+  <path d="${MARK.inner}" fill="none" stroke="${ink}" stroke-width="0.8" stroke-opacity="0.55"/>
+  ${stems}<g clip-path="url(#${id}c)">${threads}</g>`;
 }
 
-/** Square icon: shield centred on a navy rounded tile (for app icons / favicons). */
-export function squareIconSvg(size = 512, { rounded = true, background = NAVY } = {}) {
-  const r = rounded ? size * 0.2 : 0;
+export function logoMarkSvg({ width = 64, height = 72, tone = 'color' } = {}) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK.viewBox}" width="${width}" height="${height}">${markBody(tone)}</svg>`;
+}
+
+/** Square icon: mark centred on a navy tile (favicons, app icons, social avatar). */
+export function squareIconSvg(size = 512, { rounded = true, background = NAVY, scale = 0.78 } = {}) {
+  const r = rounded ? 64 * 0.2 : 0;
+  const markH = 64 * scale;
+  const markW = (markH * 64) / 72;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0dfb8"/><stop offset="0.5" stop-color="#c9a96e"/><stop offset="1" stop-color="#9c7b40"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="${(r / size) * 64}" fill="${background}"/>
-  <g transform="translate(9.5 5) scale(0.94)">
-    <path d="M24 2 44 9v18c0 13.6-8.7 22.6-20 27C12.7 49.6 4 40.6 4 27V9L24 2Z" fill="${NAVY_DEEP}" stroke="url(#g)" stroke-width="2.8"/>
-    <path d="M15.5 38V17.5h4l9 13.6V17.5h4V38h-4l-9-13.6V38h-4Z" fill="url(#g)"/>
-  </g>
+  <rect width="64" height="64" rx="${r}" fill="${background}"/>
+  <svg x="${(64 - markW) / 2}" y="${(64 - markH) / 2}" width="${markW}" height="${markH}" viewBox="${MARK.viewBox}">${markBody('gold', 'sq')}</svg>
 </svg>`;
 }

@@ -16,14 +16,23 @@ type Json = Record<string, unknown>;
 const areaServed = () =>
   BUSINESS.serviceAreas.map((a) => ({ '@type': 'City', name: a.name, sameAs: a.wikidata, containedInPlace: { '@type': 'Country', name: BUSINESS.country } }));
 
-const contactPoint = () => ({
-  '@type': 'ContactPoint',
-  contactType: 'customer service',
-  telephone: BUSINESS.phoneE164,
-  email: BUSINESS.email,
-  areaServed: BUSINESS.countryCode,
-  availableLanguage: ['English'],
-});
+const contactPoint = () => [
+  {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: BUSINESS.phoneE164,
+    email: BUSINESS.email,
+    areaServed: BUSINESS.countryCode,
+    availableLanguage: ['English'],
+  },
+  {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: BUSINESS.secondaryPhoneE164,
+    areaServed: BUSINESS.countryCode,
+    availableLanguage: ['English'],
+  },
+];
 
 export function organizationSchema(): Json {
   return {
@@ -56,7 +65,7 @@ export function localBusinessSchema(): Json {
     parentOrganization: { '@id': ORG_ID },
     contactPoint: contactPoint(),
     areaServed: areaServed(),
-    knowsAbout: ['Sofa cleaning', 'Upholstery cleaning', 'Mattress cleaning', 'Carpet cleaning', 'Tile and grout cleaning', 'Floor cleaning', 'Fabric protection', 'Nano coating'],
+    knowsAbout: ['Sofa cleaning', 'Upholstery cleaning', 'Mattress cleaning', 'Carpet cleaning', 'Curtain cleaning', 'Dining chair cleaning', 'Tile and grout cleaning', 'Kitchen floor cleaning', 'Fabric protection', 'Nano coating'],
     ...(a
       ? { address: { '@type': 'PostalAddress', ...a } }
       : {}),

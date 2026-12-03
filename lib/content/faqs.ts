@@ -46,7 +46,7 @@ export const GENERAL_FAQS: (Faq & { links?: { href: string; label: string }[] })
     question: 'How can I request a quotation?',
     answer:
       'You can send us a WhatsApp message, call us, email us or complete the quotation form on our contact page. Tell us what needs cleaning, the approximate size or quantity and your city. Photos are optional but help us quote more accurately. Quotations are free and there is no obligation to book.',
-    links: [{ href: '/contact', label: 'Request a free quotation' }],
+    links: [{ href: '/#quote', label: 'Request a free quotation' }],
   },
   {
     question: 'What is the difference between cleaning and protective coating?',

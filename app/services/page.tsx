@@ -44,7 +44,7 @@ export default function ServicesPage() {
         image={{ src: '/images/carpet-detail.jpg', alt: '' }}
       >
         <WhatsAppLink ctaLocation="services_hero" className="min-h-12 px-6 text-sm">Ask about a service</WhatsAppLink>
-        <Link href="/contact#quote" className="btn-gold min-h-12 px-6 text-sm">Request a free quote</Link>
+        <Link href="/#quote" className="btn-gold min-h-12 px-6 text-sm">Request a free quote</Link>
       </PageHero>
 
       <section aria-labelledby="cleaning-heading" className="container-page py-20">

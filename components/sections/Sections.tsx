@@ -112,7 +112,7 @@ export function CtaBand({
           <WhatsAppLink ctaLocation={ctaLocation} context={context} className="min-h-12 px-6 text-sm">
             Get a quote on WhatsApp
           </WhatsAppLink>
-          <Link href="/contact#quote" className="btn-gold min-h-12 px-6 text-sm">
+          <Link href="/#quote" className="btn-gold min-h-12 px-6 text-sm">
             Use the quote form
           </Link>
           <PhoneLink ctaLocation={ctaLocation} className="btn-outline-light min-h-12 px-5 text-sm" label="Call us" />
@@ -136,9 +136,9 @@ export function FaqList({ faqs, headingLevel = 'h3' }: { faqs: (Faq & { links?: 
           </summary>
           <p className="mt-3 leading-relaxed text-ink/80">{f.answer}</p>
           {f.links && (
-            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
               {f.links.map((l) => (
-                <Link key={l.href} href={l.href} className="font-medium text-navy-700 underline decoration-gold underline-offset-4 hover:text-gold-dark">
+                <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center font-medium text-navy-700 underline decoration-gold underline-offset-4 hover:text-gold-dark">
                   {l.label}
                 </Link>
               ))}

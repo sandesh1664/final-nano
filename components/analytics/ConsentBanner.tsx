@@ -67,14 +67,14 @@ export function ConsentBanner({ initial, showPreferences, onAcceptAll, onReject,
               <span className="block text-sm font-semibold">Analytics</span>
               <span className="block text-xs text-ivory/70">Google Analytics 4 — anonymous usage statistics such as pages visited.</span>
             </span>
-            <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#c9a96e]" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
+            <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#c6a66b]" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
           </label>
           <label className="flex cursor-pointer items-start justify-between gap-4 rounded-xl bg-white/5 p-3">
             <span>
               <span className="block text-sm font-semibold">Marketing</span>
               <span className="block text-xs text-ivory/70">Allows advertising measurement signals if we run Google Ads campaigns in future.</span>
             </span>
-            <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#c9a96e]" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
+            <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#c6a66b]" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
           </label>
         </fieldset>
       )}

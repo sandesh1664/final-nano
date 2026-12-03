@@ -1,36 +1,39 @@
-import Link from 'next/link';
-import { MAIN_NAV } from '@/lib/routes';
+import { QUOTE_HREF } from '@/lib/routes';
 import { Logo } from '@/components/ui/Logo';
-import { PhoneLink, WhatsAppLink } from '@/components/ui/ContactLinks';
+import { WhatsAppIcon } from '@/components/ui/Icons';
+import { whatsappUrl } from '@/lib/whatsapp';
+import { HeaderShell } from './HeaderShell';
+import { NavLinks } from './NavLinks';
 import { MobileMenu } from './MobileMenu';
+import { QuoteLink } from './QuoteLink';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/15 bg-navy-950/95 backdrop-blur supports-[backdrop-filter]:bg-navy-950/90">
+    <HeaderShell>
       <div className="container-page flex h-[72px] items-center justify-between gap-4">
         <Logo />
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
-            {MAIN_NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-sm font-medium text-ivory/85 transition-colors hover:text-gold-light">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Main" className="hidden xl:block">
+          <NavLinks />
         </nav>
-        <div className="flex items-center gap-3">
-          <PhoneLink ctaLocation="header" className="hidden items-center gap-2 text-sm font-medium text-ivory/85 hover:text-gold-light xl:inline-flex" />
-          <WhatsAppLink ctaLocation="header" className="hidden min-h-11 px-5 text-sm sm:inline-flex">
-            WhatsApp
-          </WhatsAppLink>
-          <Link href="/contact#quote" className="btn-gold hidden min-h-11 px-5 text-sm md:inline-flex">
-            Free quote
-          </Link>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta-location="header"
+            className="btn-whatsapp hidden h-11 w-11 shrink-0 min-[370px]:inline-flex 2xl:w-auto 2xl:px-5 2xl:text-sm"
+          >
+            <WhatsAppIcon />
+            <span className="hidden 2xl:inline">WhatsApp</span>
+            <span className="sr-only 2xl:hidden">Chat with Nano Shield on WhatsApp</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <QuoteLink href={QUOTE_HREF} className="btn-gold hidden min-h-11 px-5 text-[0.78rem] tracking-[0.12em] uppercase md:inline-flex">
+            Get a free quote
+          </QuoteLink>
           <MobileMenu />
         </div>
       </div>
-    </header>
+    </HeaderShell>
   );
 }

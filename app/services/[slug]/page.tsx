@@ -151,7 +151,7 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
-      <section id="quote" aria-labelledby="quote-heading" className="scroll-mt-24 bg-sand">
+      <section id="quote" aria-labelledby="quote-heading" className="bg-sand">
         <div className="container-page grid gap-12 py-20 lg:grid-cols-[1fr_1.3fr]">
           <SectionHeading
             id="quote-heading"
